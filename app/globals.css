@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-neutral-50 text-neutral-900;
+}
+
+.page-shell {
+  @apply flex min-h-screen flex-col;
+}
+
+.page-main {
+  @apply mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 pb-12 pt-6 sm:px-6 lg:px-8;
+}
+
+.logo-draggable {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: var(--group-gap, 2.5rem);
+  animation: marquee var(--duration) linear infinite;
+}
+
+.logo-draggable .marquee-3d {
+  display: inline-flex;
+  gap: 0.08em;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.logo-draggable[data-variant="home"] .marquee-3d {
+  letter-spacing: 0.18em;
+}
+
+.logo-draggable[data-variant="gallery"] .marquee-3d {
+  letter-spacing: 0.14em;
+}
+
+.logo-draggable[data-variant="running"] .marquee-3d {
+  letter-spacing: 0.12em;
+}
+
+.logo-draggable .marquee-3d span {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.1rem;
+  color: #ee005a;
+  text-shadow:
+    2px 1px 0 rgba(0, 0, 0, 0.9),
+    3px 2px 2px rgba(0, 0, 0, 0.85);
+  transform-origin: center bottom;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Gallery album photo grid – masonry-style, reacts to image sizes */
+.album-photo-grid {
+  column-gap: 1rem;
+  columns: 2;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .album-photo-grid {
+    columns: 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .album-photo-grid {
+    columns: 4;
+  }
+}
+
+.album-photo-grid__item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+.album-photo-grid__item img {
+  display: block;
+  height: auto;
+  vertical-align: middle;
+}
+
+/* Same size for all nav links so active state doesn't shift layout */
+.header-nav-link {
+  padding: 0.35rem 1rem;
+  border-radius: 0.75rem;
+}
+
+.header-nav-link--active {
+  background-color: rgba(238, 0, 90, 0.25);
+  color: #ee005a;
+}
